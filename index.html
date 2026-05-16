@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FJ Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      :root {
+        --ink: #18212f;
+        --muted: #637083;
+        --accent: #0f8b8d;
+        --warm: #f4a259;
+        --paper: #f7f9fb;
+      }
+
+      body {
+        color: var(--ink);
+        background: #ffffff;
+        letter-spacing: 0;
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(24, 33, 47, 0.08);
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 8px;
+        font-weight: 800;
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 620px;
+        padding-top: 96px;
+        background: #08141f;
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        content: "";
+        background: url("12D00FDB-6EFD-4280-AD62-C92263E1B0EA_1_105_c.jpeg") center / contain no-repeat;
+        animation: heroSlideshow 15s infinite;
+      }
+
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background: linear-gradient(90deg, rgba(8, 20, 31, 0.78), rgba(8, 20, 31, 0.38));
+      }
+
+      .hero-copy {
+        max-width: 690px;
+      }
+
+      @keyframes heroSlideshow {
+        0%,
+        28% {
+          background-image: url("12D00FDB-6EFD-4280-AD62-C92263E1B0EA_1_105_c.jpeg");
+        }
+
+        33%,
+        61% {
+          background-image: url("WhatsApp Image 2026-05-16 at 2.58.28 PM.jpeg");
+        }
+
+        66%,
+        94% {
+          background-image: url("WhatsApp Image 2026-05-16 at 2.58.44 PM.jpeg");
+        }
+
+        100% {
+          background-image: url("12D00FDB-6EFD-4280-AD62-C92263E1B0EA_1_105_c.jpeg");
+        }
+      }
+
+      .section-pad {
+        padding: 88px 0;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .service-card,
+      .project-card,
+      .stat-card {
+        border: 1px solid rgba(24, 33, 47, 0.08);
+        border-radius: 8px;
+        box-shadow: 0 16px 42px rgba(24, 33, 47, 0.07);
+      }
+
+      .service-icon {
+        display: inline-grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 8px;
+        font-size: 1.35rem;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .bg-soft {
+        background: var(--paper);
+      }
+
+      .project-card img {
+        height: 260px;
+        object-fit: cover;
+      }
+
+      .photo-carousel {
+        max-width: 720px;
+        margin: 0 auto;
+        background: #111827;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 16px 42px rgba(24, 33, 47, 0.1);
+      }
+
+      .photo-carousel img {
+        width: 100%;
+        height: 480px;
+        object-fit: contain;
+        background: #111827;
+      }
+
+      .btn-primary {
+        --bs-btn-bg: var(--accent);
+        --bs-btn-border-color: var(--accent);
+        --bs-btn-hover-bg: #0c7375;
+        --bs-btn-hover-border-color: #0c7375;
+      }
+
+      .btn-outline-light:hover {
+        color: var(--ink);
+      }
+
+      .cta-band {
+        background: var(--ink);
+      }
+
+      @media (max-width: 767.98px) {
+        .hero {
+          min-height: 560px;
+          padding-top: 88px;
+        }
+
+        .section-pad {
+          padding: 64px 0;
+        }
+
+        .display-3 {
+          font-size: 2.55rem;
+        }
+
+        .photo-carousel img {
+          height: 360px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+          <span class="brand-mark">N</span>
+          FJ Pro
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item"><a class="btn btn-primary px-4" href="#contact">Start Project</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero d-flex align-items-center text-white">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow text-white-50 mb-3">Digital design studio</p>
+          <h1 class="display-3 fw-bold mb-4">FJ PRODUCTION</h1>
+          <p class="lead text-white-50 mb-5">NOU LIVE TOUT KOTE</p>
+          <div class="d-flex flex-column flex-sm-row gap-3">
+            <a class="btn btn-primary btn-lg px-4" href="#services">View Services</a>
+            <a class="btn btn-outline-light btn-lg px-4" href="#work">See Work</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-pad" id="services">
+        <div class="container">
+          <div class="row align-items-end mb-5">
+            <div class="col-lg-7">
+              <p class="eyebrow mb-2">NOU LIVE TOUT KOTE</p>
+              <h2 class="fw-bold display-6 mb-0">Everything needed for a polished launch.</h2>
+            </div>
+            <div class="col-lg-5 mt-3 mt-lg-0">
+              <p class="muted mb-0">Use these Bootstrap cards as a starting point for a business, portfolio, agency, or product page.</p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <article class="service-card h-100 p-4">
+                <span class="service-icon mb-4">01</span>
+                <h3 class="h5 fw-bold">ZOOM</h3>
+                <p class="muted mb-0">Privee</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="service-card h-100 p-4">
+                <span class="service-icon mb-4">02</span>
+                <h3 class="h5 fw-bold">FACEBOOK</h3>
+                <p class="muted mb-0"><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">https://www.facebook.com</a></p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="service-card h-100 p-4">
+                <span class="service-icon mb-4">03</span>
+                <h3 class="h5 fw-bold">YOUTUBE</h3>
+                <p class="muted mb-0"><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">https://www.youtube.com</a></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad bg-soft" id="work">
+        <div class="container">
+          <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+            <p class="eyebrow mb-2">PHOTO STAFF FJ PRODUCTION</p>
+            <h2 class="fw-bold display-6">Neg Drone yo</h2>
+            <p class="muted mb-0">Detait de Production</p>
+          </div>
+
+          <div id="photoCarousel" class="carousel slide photo-carousel" data-bs-ride="carousel" data-bs-interval="3000">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Photo 1"></button>
+              <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
+              <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="2" aria-label="Photo 3"></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="12D00FDB-6EFD-4280-AD62-C92263E1B0EA_1_105_c.jpeg" alt="FJ Pro photo 1">
+              </div>
+              <div class="carousel-item">
+                <img src="WhatsApp Image 2026-05-16 at 2.58.28 PM.jpeg" alt="FJ Pro photo 2">
+              </div>
+              <div class="carousel-item">
+                <img src="WhatsApp Image 2026-05-16 at 2.58.44 PM.jpeg" alt="FJ Pro photo 3">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+          <div class="text-center mt-4">
+            <input class="d-none" id="photoUpload" type="file" accept="image/*" multiple>
+            <button class="btn btn-primary px-4" id="addPhotoButton" type="button">AJOUTE PHOTO</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <div class="row g-4 text-center">
+            <div class="col-md-4">
+              <div class="stat-card p-4 h-100">
+                <div class="display-5 fw-bold">48</div>
+                <p class="muted mb-0">Completed launches</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card p-4 h-100">
+                <div class="display-5 fw-bold">12</div>
+                <p class="muted mb-0">Industry niches</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card p-4 h-100">
+                <div class="display-5 fw-bold">4.9</div>
+                <p class="muted mb-0">Average rating</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad cta-band text-white" id="contact">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <p class="eyebrow text-white-50 mb-2">Contact</p>
+              <h2 class="fw-bold display-6 mb-3">Ready to create your next page?</h2>
+              <p class="text-white-50 mb-0">Edit this block with your email, phone number, or a real form handler.</p>
+            </div>
+            <div class="col-lg-5 ms-lg-auto">
+              <form class="bg-white text-dark p-4 rounded-2">
+                <div class="mb-3">
+                  <label class="form-label" for="name">Name</label>
+                  <input class="form-control" id="name" type="text" placeholder="Your name">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-control" id="email" type="email" placeholder="name@example.com">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="message">Message</label>
+                  <textarea class="form-control" id="message" rows="4" placeholder="Tell us about the project"></textarea>
+                </div>
+                <button class="btn btn-primary w-100" type="button">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span class="fw-bold">FJ Pro</span>
+        <span class="muted">One-page Bootstrap website</span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const addPhotoButton = document.getElementById("addPhotoButton");
+      const photoUpload = document.getElementById("photoUpload");
+      const photoCarousel = document.getElementById("photoCarousel");
+      const carouselInner = photoCarousel.querySelector(".carousel-inner");
+      const carouselIndicators = photoCarousel.querySelector(".carousel-indicators");
+
+      addPhotoButton.addEventListener("click", () => {
+        photoUpload.click();
+      });
+
+      photoUpload.addEventListener("change", () => {
+        Array.from(photoUpload.files).forEach((file) => {
+          if (!file.type.startsWith("image/")) {
+            return;
+          }
+
+          const slideIndex = carouselInner.children.length;
+          const imageUrl = URL.createObjectURL(file);
+          const item = document.createElement("div");
+          const image = document.createElement("img");
+          const indicator = document.createElement("button");
+
+          item.className = "carousel-item";
+          image.src = imageUrl;
+          image.alt = `FJ Pro photo ${slideIndex + 1}`;
+          item.appendChild(image);
+
+          indicator.type = "button";
+          indicator.dataset.bsTarget = "#photoCarousel";
+          indicator.dataset.bsSlideTo = slideIndex;
+          indicator.setAttribute("aria-label", `Photo ${slideIndex + 1}`);
+
+          carouselInner.appendChild(item);
+          carouselIndicators.appendChild(indicator);
+        });
+
+        photoUpload.value = "";
+      });
+    </script>
+  </body>
+</html>
